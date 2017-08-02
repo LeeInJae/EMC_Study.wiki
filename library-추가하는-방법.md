@@ -13,3 +13,5 @@ header는 library에서 사용할 수 있는 기능(메서드) 들의 명세이�
 - 추가 종속성에서 해당 library의 header directory를 추가하고, path에 lib directory를 추가하면된다.
 - windows 에서는 lib, dll 이 있으며 linux에는 so 가 대표적이다(shared object)
 - windows 에서는 VS에서 추가종속성 및 환경변수(path)설정을 해주면 되고, linux 에서는 scons에서 path를 추가해주면 된다.
+- library 를 추가해서 특정 기능 funca()를 사용한다고 했을때 이는 compile 단계에서 funca()가 header에 있는지 먼저 파악하게 되며
+실행(런타임)시에는 lib를 통해 확인하게 된다. 만약에 lib가 제대로 빌드되어있지 않다면 linking 에러가 발생한다.
