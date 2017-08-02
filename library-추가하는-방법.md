@@ -11,3 +11,4 @@ const auto&& 이기때문에 불가능하다.
 header는 library에서 사용할 수 있는 기능(메서드) 들의 명세이고 lib은 그 명세들이 구현되어있는 source를 binary화 한 것이다. (그런데 header에 구현까지 해버리는 library도 존재한다)
 따라서 library를 추가하는 방법은
 - 추가 종속성에서 해당 library의 header directory를 추가하고, path에 lib directory를 추가하면된다.
+- windows 에서는 static library, dll 이 있으며 linux에는 so 가 대표적이다(shared objecft)
