@@ -25,7 +25,7 @@ int main(void) {
 vector<bool> 일 경우 operator[]는 vector<bool>::reference 형식의 객체를 반환한다.(이 객체는 std::vector<bool>안에 포함된 객체)
 이는 std::vector<bool>은 자신의 bool값들에 대해 1bit의 압축된 형태로 표현하도록 명시되어 있다. 그런데 c++에서는 비트에 대한 참조는 금지되어 있다.
 즉 std::vector<bool>의 operator []는 bit에 대한 참조를 반환할수가 없게된다는 뜻이다. 따라서 우회책을 사용하는데 bool& 처럼 작동하는 객체를 돌려주는 방법을 사용한다.
-이때 사용되는 객체가 std::ector<bool>::reference 이다.
+이때 사용되는 객체가 std::vector<bool>::reference 이다.
 
 ``` cpp
 bool boolElem = getBoolVec()[1]; 
