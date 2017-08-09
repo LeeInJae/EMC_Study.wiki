@@ -18,7 +18,7 @@ NULL은 보통 0 아니면 long type의 0으로 표현되는데(컴파일러마�
 
 ### 장점
 nullptr의 장점은 이것이 정수 형식이 아니라는 점이다. 사실 그렇다고 포인터 형식도 아니다. nullptr은 모든 형식의 포인터라고 생각하면 된다.
-nullptr의 실제 형식은 std::nulpptr_t인데 std::nullptr_t 자체는 다시 "nullptr의 형식" 으로 정의 된다. std::nullptr_t는 모든 raw pointer 형식으로 암묵적으로 변환되며, 이 덕분에 nullptr은 마치 모든 형식의 포인터 처럼 행동한다.
+nullptr의 실제 형식은 std::nullptr_t인데 std::nullptr_t 자체는 다시 "nullptr의 형식" 으로 정의 된다. std::nullptr_t는 모든 raw pointer 형식으로 암묵적으로 변환되며, 이 덕분에 nullptr은 마치 모든 형식의 포인터 처럼 행동한다.
 
 ``` cpp
 void f(int); 
