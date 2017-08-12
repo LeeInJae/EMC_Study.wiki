@@ -74,14 +74,14 @@ public:
           // lvalue 인스턴스만 호출 가능
        DataType& data() &
        {
-              //복사생성자호출
+              //복사생성
               cout << u8"copy" << endl;
               return values;
        }
        //rvalue 인스턴스만 호출 가능
        DataType data() &&
        {
-              //이동생성자 호출
+              //이동
               cout << u8"move" << endl;
               return std::move(values);
        }
@@ -95,8 +95,8 @@ Widget makeWidget() {
 int main(void)
 {
        Widget w;
-       auto vals1 = w.data(); // 복사 생성자 호출
-       auto vals2 = makeWidget().data(); // 이동 생성자 호출
+       auto vals1 = w.data(); // 복사 함수 호출
+       auto vals2 = makeWidget().data(); // 이동 함수 호출
        getchar();
        return 0;
 }
