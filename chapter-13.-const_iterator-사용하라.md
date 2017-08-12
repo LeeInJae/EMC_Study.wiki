@@ -45,6 +45,26 @@ values.insert(it, 1998); //insert 함수에 const_iterator를 사용할 수 있�
 ```
 따라서 이처럼 매우 편하게 쓸 수 있게 되었다.
 
+std::cbegin, std::cend를 통하여 어떤 container가 오든 cosnt_iterator를 얻어올 수 있도록 template으로 작업이 되어있다.(일반화 시킴)
+
+그런데 위의 코드는 c++14에서만 돌아간다(c++11에서는 std::cbegin, std::cend가 없다.)
+만약 위와같은 코드를 c++11에서도 사용하고 싶다면 다음과 같이 만들어주면된다.
+
+``` cpp
+template <class C>
+auto cbegin(const C& container) -> decltype(std::begin(container))
+{
+       return std::begin(container);
+}
+```
+
+
+1. 위와같이 cbegin template 메서드를 만든다.
+2. container가 어떤것이 오든, 해당 conatainer에 대한 paramType을 const로 받고, 이를 std::begin(container)의 타입으로 명시하여 리턴 타입을 정해준다.
+3. const_iteartor가 return이 된다.
+즉 이렇게 필요한 경우 직접 만들어 쓰면된다.
+
+
 
 
 
